@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban İdarəetmə</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__logo">K</span>
+      <h1 class="brand__title">Kanban İdarəetmə</h1>
+    </div>
+
+    <div class="topbar__controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Tapşırıq axtarında axtar..."
+      >
+      <select id="priorityFilter" class="priority-filter">
+        <option value="all">Bütün prioritetlər</option>
+        <option value="low">Aşağı</option>
+        <option value="medium">Orta</option>
+        <option value="high">Yüksək</option>
+      </select>
+      <button id="openModalBtn" class="btn btn--primary">+ Yeni Tapşırıq</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="pending">
+      <div class="column__header">
+        <span class="column__title"><i class="status-dot status-dot--pending"></i>Gözləmədə</span>
+        <span class="column__count" id="count-pending">0</span>
+      </div>
+      <div class="task-list" id="list-pending" data-status="pending"></div>
+    </section>
+
+    <section class="column" data-status="progress">
+      <div class="column__header">
+        <span class="column__title"><i class="status-dot status-dot--progress"></i>İcra olunur</span>
+        <span class="column__count" id="count-progress">0</span>
+      </div>
+      <div class="task-list" id="list-progress" data-status="progress"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <div class="column__header">
+        <span class="column__title"><i class="status-dot status-dot--done"></i>Tamamlandı</span>
+        <span class="column__count" id="count-done">0</span>
+      </div>
+      <div class="task-list" id="list-done" data-status="done"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2 class="modal__title" id="modalTitle">Yeni Tapşırıq</h2>
+
+      <form id="taskForm">
+        <div class="field">
+          <label for="titleInput">Başlıq *</label>
+          <input type="text" id="titleInput" placeholder="Məs: API inteqrasiyası" required>
+          <span class="field__error" id="titleError"></span>
+        </div>
+
+        <div class="field">
+          <label for="descInput">Açıqlama</label>
+          <textarea id="descInput" placeholder="Tapşırıq haqqında qısa qeyd..." rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="priorityInput">Prioritet dərəcəsi</label>
+          <select id="priorityInput">
+            <option value="low">Aşağı (Low)</option>
+            <option value="medium">Orta (Medium)</option>
+            <option value="high">Yüksək (High)</option>
+          </select>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" id="cancelBtn" class="btn btn--ghost">Ləğv et</button>
+          <button type="submit" class="btn btn--primary">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
